@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#1d1814">
+<meta name="description" content="A quiet pottery studio in your browser. Throw a pot on the wheel, dip it in glaze, fire it and keep it.">
+<title>The Quiet Kiln</title>
+<style>/*CSS*/</style>
+<!-- three.js r170, MIT License
+/*LICENSE*/
+-->
+</head>
+<body class="is-loading at-arrival">
+<canvas id="gl" aria-label="A pottery studio. Your clay is on the wheel."></canvas>
+
+<div id="fade" class="fade" aria-hidden="true"></div>
+<div id="veil" class="veil" aria-hidden="true"><span class="veil-mark">The Quiet Kiln</span></div>
+
+<header class="top">
+  <button id="homeBtn" class="mark" aria-label="Stand up from the wheel and look around the studio">The Quiet Kiln</button>
+  <nav id="steps" class="steps" aria-label="Making steps">
+    <button data-step="0">Throw</button><i></i><button data-step="1">Glaze</button><i></i><button data-step="2">Fire</button><i></i><button data-step="3">Keep</button>
+  </nav>
+  <div class="top-actions">
+    <button id="soundBtn" class="icon-btn" aria-label="Sound off" aria-pressed="false"></button>
+    <button id="shelfBtn" class="icon-btn" aria-label="Your shelf"></button>
+  </div>
+</header>
+
+<section id="arrival" class="arrival" aria-label="Welcome">
+  <h1 id="arrivalTitle">A little time to make something with&nbsp;your&nbsp;hands.</h1>
+  <p id="arrivalNote" class="arrival-note"></p>
+  <div class="arrival-actions">
+    <button id="beginBtn" class="btn primary">Sit at the wheel</button>
+    <button id="freshBtn" class="btn quiet" hidden>Start with fresh clay</button>
+  </div>
+  <p class="arrival-sound"><button id="arrivalSound" class="text-btn">Sound on</button> · best with headphones</p>
+</section>
+
+<div id="titleCard" class="title-card" hidden>
+  <input id="pieceName" class="piece-name" maxlength="48" aria-label="Name your piece" spellcheck="false">
+  <p id="pieceMeta" class="piece-meta"></p>
+</div>
+
+<div id="readout" class="readout" hidden aria-live="polite"><span id="temp" class="temp">20°</span><span id="tempNote" class="temp-note"></span></div>
+
+<div id="ghost" class="ghost" aria-hidden="true"><i></i></div>
+<p id="caption" class="caption" aria-live="polite"></p>
+
+<div id="dock" class="dock" hidden></div>
+
+<div id="sheetWrap" class="sheet-wrap" hidden>
+  <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></section>
+</div>
+<div id="toast" class="toast" role="status"></div>
+
+<div id="nogl" class="nogl" hidden>
+  <h1>The studio needs WebGL.</h1>
+  <p>Your browser could not start 3D graphics. Try a recent version of Safari, Chrome, Firefox or Edge, or turn on hardware acceleration.</p>
+</div>
+<input id="importInput" type="file" accept=".quietkiln,.json,application/json" hidden>
+<script>/*THREE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
