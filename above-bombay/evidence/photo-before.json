@@ -1,0 +1,96 @@
+{
+  "label": "before",
+  "file": "backup/Above-Bombay-3.html",
+  "viewport": "800x450",
+  "bytes": 5354315,
+  "readyMs": 4154,
+  "heapMB": 111,
+  "medianFrameMs": 481.7,
+  "p95FrameMs": 909.8,
+  "rows": [
+    {
+      "p": 0,
+      "ms": 329.3,
+      "calls": 344,
+      "triangles": 588272
+    },
+    {
+      "p": 1,
+      "ms": 326.8,
+      "calls": 336,
+      "triangles": 588016
+    },
+    {
+      "p": 2,
+      "ms": 332.4,
+      "calls": 336,
+      "triangles": 588016
+    },
+    {
+      "p": 3,
+      "ms": 354.4,
+      "calls": 338,
+      "triangles": 588028
+    },
+    {
+      "p": 4,
+      "ms": 355.4,
+      "calls": 336,
+      "triangles": 588016
+    },
+    {
+      "p": 5,
+      "ms": 375.2,
+      "calls": 336,
+      "triangles": 588016
+    },
+    {
+      "p": 6,
+      "ms": 362.7,
+      "calls": 336,
+      "triangles": 588016
+    },
+    {
+      "p": 7,
+      "ms": 481.7,
+      "calls": 336,
+      "triangles": 588016
+    },
+    {
+      "p": 7.8,
+      "ms": 605.7,
+      "calls": 333,
+      "triangles": 587980
+    },
+    {
+      "p": 8.5,
+      "ms": 909.8,
+      "calls": 269,
+      "triangles": 587010
+    },
+    {
+      "p": 9,
+      "ms": 616.7,
+      "calls": 237,
+      "triangles": 572344
+    },
+    {
+      "p": 9.25,
+      "ms": 540.4,
+      "calls": 202,
+      "triangles": 341640
+    },
+    {
+      "p": 9.6,
+      "ms": 608.2,
+      "calls": 189,
+      "triangles": 341342
+    },
+    {
+      "p": 10,
+      "ms": 625.6,
+      "calls": 161,
+      "triangles": 337562
+    }
+  ]
+}

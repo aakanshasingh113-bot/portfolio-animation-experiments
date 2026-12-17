@@ -81,3 +81,25 @@ const licenses = [
   )
   .join('\n\n');
 fs.writeFileSync(outDir + '/index.html', s + '\n<!--\n' + licenses + '\n-->');
+if (split) {
+  // Static-host settings for a future, access-protected deployment. Nothing is
+  // deployed by this script. Search engines are asked not to index the site.
+  fs.writeFileSync(outDir + '/robots.txt', 'User-agent: *\nDisallow: /\n');
+  fs.writeFileSync(
+    outDir + '/netlify.toml',
+    '[[headers]]\n  for = "/*"\n  [headers.values]\n    X-Robots-Tag = "noindex, nofollow"\n[[headers]]\n  for = "/plates/*"\n  [headers.values]\n    Cache-Control = "public, max-age=31536000, immutable"\n',
+  );
+  fs.writeFileSync(
+    outDir + '/vercel.json',
+    JSON.stringify(
+      {
+        headers: [
+          { source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+          { source: '/plates/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+        ],
+      },
+      null,
+      2,
+    ) + '\n',
+  );
+}

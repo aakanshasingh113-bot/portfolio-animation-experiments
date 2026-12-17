@@ -1,4 +1,10 @@
-# Above Bombay · Motion edition
+# Above Bombay · Photographic edition
+
+This edition builds the supplied realistic images into the live experience. The skyline, tower, façade, balcony, glass doors, living room and every photographed room show the supplied photographs projected onto the 3D scene. You can still orbit, walk, open doors, change the light and weather, switch palettes and use the plan. See PLATES.md for how it works, where each supplied image is used, test results and limitations.
+
+- `dist/index.html`: standalone, single file (about 12 MB, everything embedded).
+- `site/`: static folder for Netlify or Vercel. The photographs are separate files and load on demand, so the first page is smaller. It must be served over HTTP: opening `site/index.html` from disk cannot fetch the photographs. Use `dist/` for that.
+- `shots/before`, `shots/after`, `shots/after-phone`, `shots/compare-*.jpg`: matched comparisons.
 
 ## Start here
 

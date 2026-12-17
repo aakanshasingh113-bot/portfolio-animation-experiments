@@ -155,6 +155,8 @@ export function plates(renderer, capture) {
           // match the model closely enough to carry across the leg: hand over
           // to the rendered room between the two photographed poses.
           if (pl.p > 9) w *= 1 - smooth(0.12, 0.42, dist);
+          // Once walking inside, the approach photographs have done their job.
+          if (opts.inside) w = 0;
         } else {
           w = 1 - smooth(pl.at ? 0.06 : 0.22, pl.at ? 0.28 : 0.8, dist);
           w *= smooth(0.05, 0.55, fwd.dot(kf.copy(pl.dir)));

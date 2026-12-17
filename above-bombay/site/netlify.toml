@@ -1,0 +1,8 @@
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/plates/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
