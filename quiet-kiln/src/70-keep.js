@@ -49,7 +49,7 @@ function renderShot(w, h, label = photoLabel) {
   // frame the piece for this format in the same photograph, then put the live view back
   const saved = { ...crop }, hot = PHOTO_VIEWS.has(view);
   if (hot) {
-    const sc = pot.group.scale.x, k = ppm() * Math.max(w / P.w, h / P.h), H = pot.p.H * sc + .045, Wd = Math.max(...pot.p.R) * 2 * sc + .05;
+    const sc = pot.group.scale.x, k = photoProject(pot.group.position.clone().add(new THREE.Vector3(0, pot.p.H * sc * .5, 0))).k * Math.max(w / P.w, h / P.h), H = pot.p.H * sc + .045, Wd = Math.max(...pot.p.R) * 2 * sc + .05;
     const z = clamp(Math.min(h * .5 / (H * k), w * .66 / (Wd * k)), 1, 6);
     applyCrop({ ...crop, z, ax: .5, ay: .5, blur: clamp((z - 1.6) * .85, 0, 2.6) }, w, h);
   } else { cam.aspect = w / h; cam.clearViewOffset(); cam.updateProjectionMatrix(); }
@@ -148,16 +148,18 @@ async function keepPiece(quiet) {
 // How many pieces are kept on this device (the photographed shelves hold the studio's own work).
 async function refreshShelfPieces() {
   let list = []; try { list = await dbAll(); } catch {}
-  shelfCount = list.length;
+  shelfCount = list.length; shelfList = list; layoutShelf();
 }
 async function shelfSheet() {
   let list = []; try { list = await dbAll(); } catch { list = null; }
   openSheet(`<h2 id="sheetTitle">Your shelf</h2>
-    ${list === null ? '<p>This browser is not allowing pieces to be stored. You can still restore a backup file.</p>' : list.length ? '<p>Everything you have kept, on this device.</p>' : '<p>Nothing here yet. The first piece you keep will sit on the studio shelf.</p>'}
+    ${list === null ? '<p>This browser is not allowing pieces to be stored. You can still restore a backup file.</p>' : list.length ? '<p>Everything you have kept on this device. The newest stand on the studio shelf; tap one there to pick it up.</p>' : '<p>Nothing here yet. The first piece you keep will stand on the studio shelf.</p>'}
     <div class="shelf-grid">${(list || []).map((it) => `<article class="shelf-item"><img alt="" src="${esc(it.thumb)}"><div><strong>${esc(it.piece.name || 'Untitled')}</strong><small>${esc(new Date(it.kept).toLocaleDateString())}</small></div><div class="acts"><button data-view="${esc(it.id)}">View</button><button data-del="${esc(it.id)}" aria-label="Remove ${esc(it.piece.name)}">Remove</button></div></article>`).join('')}</div>
+    ${view !== 'arrival' && !app.firing && list && list.length ? '<button class="btn ghost" id="toStudio">Stand up and see them on the shelf</button>' : ''}
     <div class="small-links"><button id="backupBtn" ${list && list.length ? '' : 'hidden'}>Back up all pieces</button><button id="restoreBtn">Restore from a backup</button></div>`);
   $('#sheet').querySelectorAll('[data-view]').forEach((b) => (b.onclick = () => { const it = list.find((x) => x.id === b.dataset.view); closeSheet(); viewPiece(it.piece, false); }));
   $('#sheet').querySelectorAll('[data-del]').forEach((b) => (b.onclick = async () => { const it = list.find((x) => x.id === b.dataset.del); if (!confirm(`Remove “${it.piece.name}” from your shelf? This can't be undone.`)) return; await dbDel(it.id); await refreshShelfPieces(); arrivalText(); shelfSheet(); }));
+  if ($('#toStudio')) $('#toStudio').onclick = () => { closeSheet(); goHome(); };
   $('#backupBtn').onclick = () => download(new Blob([JSON.stringify({ type: 'quiet-kiln-backup', v: 2, pieces: list })], { type: 'application/json' }), 'quiet-kiln-shelf.quietkiln');
   $('#restoreBtn').onclick = () => $('#importInput').click();
 }
@@ -169,12 +171,12 @@ async function importFile(file) {
     await refreshShelfPieces(); arrivalText(); closeSheet(); toast(n === 1 ? 'One piece restored to your shelf.' : n + ' pieces restored to your shelf.');
   } catch (e) { toast('That file could not be read: ' + e.message); }
 }
-// Look at a kept or shared piece, back on the wheel where it was made.
+// Look at a kept or shared piece, standing on the shelf.
 function viewPiece(piece, readOnly) {
   let p; try { p = validPiece(piece); } catch (e) { toast(e.message); return; }
   p.fired = true; app.readOnly = readOnly; app.kept = !readOnly; app.undo.length = 0; flipTarget = 0;
   pot.load(p); pot.setPhase('fired'); pot.group.scale.setScalar(.89);
-  const place = () => { S.scene.add(pot.group); pot.group.position.copy(potAnchor.keep()); pot.spin.rotation.y = 0; potAt = 'keep'; S.potAO.material.opacity = .5; shadowDirty = true; };
+  const place = () => { S.scene.add(pot.group); pot.spin.rotation.y = 0; potAt = 'keep'; flipAmt = 0; layoutShelf(); pot.group.position.copy(potAnchor.keep()); S.potAO.material.opacity = potOnShelf ? 0 : .5; shadowDirty = true; };
   if (PHOTO_VIEWS.has(view)) place();
   rig.az = rig.el = 0; rig.zoom = 1;
   setStage(-1, { silent: true }); document.body.classList.remove('at-arrival');

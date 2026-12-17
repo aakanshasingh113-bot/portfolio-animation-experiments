@@ -105,15 +105,20 @@ function stepPot(dt) {
   spinSpeed = mix(spinSpeed, want, 1 - Math.exp(-dt * (want ? 2.2 : 1.4)));
   if (potAt === 'wheel') { pot.spin.rotation.y += spinSpeed * TAU * dt; S.head.rotation.y = pot.spin.rotation.y; if (spinSpeed > .01 && (pot.p.dents.length || pot.p.handle)) shadowDirty = true; }
   // turning the finished piece over to see the foot
-  flipAmt = mix(flipAmt, flipTarget, 1 - Math.exp(-dt * 4));
+  // Off the board first, turned in the air in front of the shelf (clear of the boards above
+  // and below), then set back down on its rim; on the bat it simply turns over in place.
+  const fPrev = flipAmt; flipAmt = clamp(flipAmt + Math.sign(flipTarget - flipAmt) * dt / (reduceMotion ? .3 : 1.6), Math.min(fPrev, flipTarget), Math.max(fPrev, flipTarget));
   if (potAt === 'keep') {
-    const H = pot.p.H * pot.group.scale.y, f = flipAmt;
-    pot.group.rotation.x = Math.PI * ease(clamp(f, 0, 1));
-    pot.group.position.y = WHEEL_TOP + .001 + Math.sin(Math.PI * f) * .08 + (f > .5 ? H : 0) * smooth(.45, .55, f);
-    if (Math.abs(f - flipTarget) > .001) shadowDirty = true;
+    const sz = potSize(pot), f = flipAmt, a = Math.PI * smooth(.3, .7, f);
+    potOut = potOnShelf ? (sz.R * 2 + .04) * (smooth(0, .3, f) - smooth(.7, 1, f)) : 0;
+    potLift = Math.max(0, -sz.H * Math.cos(a)) + sz.R * Math.sin(a) + Math.sin(Math.PI * f) * .015;
+    pot.group.rotation.x = a;
+    pot.group.position.set(potHome.x, potHome.y + potLift, potHome.z + potOut);
+    if (curShade) for (const m of curShade.children) m.material.opacity = (m === curShade.children[0] ? .5 : .26) * (1 - smooth(0, .12, Math.min(f, 1 - f)));
+    if (Math.abs(f - fPrev) > 1e-5) shadowDirty = true;
     // the finished piece turns on the bat under your finger, like a banding wheel
     const ry = pot.spin.rotation.y; pot.spin.rotation.y = mix(ry, rig.az, 1 - Math.exp(-dt * 10)); if (Math.abs(ry - pot.spin.rotation.y) > 1e-4) shadowDirty = true;
-    S.potAO.material.opacity = .5 * (1 - Math.sin(Math.PI * f));
+    S.potAO.material.opacity = potOnShelf ? 0 : .5 * (1 - smooth(0, .12, Math.min(f, 1 - f)));
     S.potAO.scale.setScalar(pot.p.R[0] * 3.4 * pot.group.scale.x / .3);
   } else { pot.group.rotation.x = 0; S.potAO.scale.setScalar(pot.p.R[0] * 3.4 / .3); }
   // kiln door
@@ -424,9 +429,13 @@ function toKeep(direct) {
   app.firing = null; heat = 0;
   rig.az = 0; rig.el = 0; rig.zoom = 1; flipTarget = 0;
   setStage(-1, { silent: true }); document.body.classList.remove('at-arrival');
-  const place = () => { S.scene.add(pot.group); pot.group.position.copy(potAnchor.keep()); pot.spin.rotation.y = 0; potAt = 'keep'; shadowDirty = true; };
+  const place = () => { S.scene.add(pot.group); pot.spin.rotation.y = 0; potAt = 'keep'; flipAmt = 0; layoutShelf(); pot.group.position.copy(potAnchor.keep()); shadowDirty = true; };
   if (!direct) caption('');
-  flyTo('keep', { dur: direct ? 2.6 : 2.4, swap: place, done: () => { if (potAt !== 'keep') place(); setStage(3); if (learn('orbit')) caption('Back where you made it, in the afternoon light. Drag to turn it.', 4600); } });
+  flyTo('keep', { dur: direct ? 2.6 : 2.4, swap: place, done: () => {
+    if (potAt !== 'keep') place(); setStage(3);
+    if (!potOnShelf) caption('Too big for the free space on the shelves, so it stays by the wheel for now.', 4600);
+    else if (learn('orbit')) caption('On the shelf with the studio\u2019s own pots. Drag to turn it.', 4600);
+  } });
   if (direct) place();
 }
 async function makeAnother() {
@@ -437,10 +446,11 @@ async function makeAnother() {
   const p = draft && !draft.fired ? (() => { try { return validPiece(draft); } catch { return newPiece(); } })() : newPiece();
   rig.az = rig.el = 0; rig.zoom = 1;
   setStage(-1, { silent: true }); document.body.classList.remove('at-arrival');
-  // a fresh lump of clay on the wheel; the finished piece stays where it was put.
-  // the finished piece goes to the shelf; a fresh lump of clay is centred on the bat
+  // the finished piece stays on the shelf (now as one of your kept pieces);
+  // a fresh lump of clay is centred on the bat
   pot.group.scale.setScalar(1); pot.group.rotation.x = 0; pot.spin.rotation.y = 0; pot.load(p); pot.setPhase(p.stage === 1 ? 'bisque' : 'wet');
-  S.scene.add(pot.group); pot.group.position.copy(potAnchor.wheel()); potAt = 'wheel'; S.potAO.material.opacity = .55; shadowDirty = true;
+  S.scene.add(pot.group); pot.group.position.copy(potAnchor.wheel()); potAt = 'wheel'; S.potAO.material.opacity = .55; potOut = potLift = 0;
+  layoutShelf(); shadowDirty = true;
   flyTo('wheel', { dur: 2.2, done: () => { setStage(p.stage === 1 ? 1 : 0); if (app.stage === 0) { setSpin(true); introHint(); } } });
   store.set('draft', p);
 }
@@ -459,7 +469,9 @@ function onStep(e) {
 }
 function tapArrival(x, y) {
   const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), cam);
-  if (ray.intersectObjects([S.wheel, pot.group], true).length) sitDown();
+  const hit = ray.intersectObjects([S.wheel, pot.group], true)[0], kept = shelfHit(ray.ray);
+  if (kept && (!hit || hit.distance > ray.ray.origin.distanceTo(kept.pot.group.position) - .2)) { viewPiece(kept.item.piece, false); return; }
+  if (hit) sitDown();
 }
 function arrivalText() {
   const draft = store.get('draft', null), hasDraft = !!draft && (draft.fired || (draft.stage | 0) > 0 || (draft.rings && draft.rings.some((v) => v)));

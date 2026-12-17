@@ -37,7 +37,7 @@ async function boot() {
   env = captureEnvironment(renderer, S); S.scene.environment = env;
   kilnEnv = kilnEnvironment(renderer, S); S.kilnScene.environment = kilnEnv;
   await refreshShelfPieces();
-  P = innerWidth / innerHeight < .88 ? PHOTOS.portrait : PHOTOS.wide; S.setPhoto(P);
+  P = innerWidth / innerHeight < .88 ? PHOTOS.portrait : PHOTOS.wide; S.setPhoto(P); buildShelfBodies(); layoutShelf();
   resize(); Object.assign(crop, poseFor('arrival')); soundIcon(); arrivalText();
   window.addEventListener('resize', resize);
   const c = $('#gl');
@@ -72,6 +72,8 @@ async function boot() {
   }
   if (TEST) window.__qk = {
     app, get view() { return view; }, get flight() { return !!flight; }, get firing() { return app.firing && app.firing.phase; }, piece: () => pot.p, camPos: () => cam.position.toArray().concat([crop.z, crop.fx, crop.fy]), link: () => shareLink(pot.p),
+    shelfScreen: () => [...shelfPots.values()].filter((e) => e.pot.group.parent).map((e) => { const v = e.pot.group.position.clone().add(new THREE.Vector3(0, e.pot.p.H * .4, 0)).project(cam); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight }; }),
+    shelf: () => ({ potAt, potOnShelf, flipAmt: +flipAmt.toFixed(2), pos: pot.group.position.toArray().map((v) => +v.toFixed(3)), rotx: +pot.group.rotation.x.toFixed(2), ids: [...shelfPots.keys()], list: shelfList.map((i) => i.id), cur: pot.p.id, px: (({ u, v }) => [Math.round(u), Math.round(v)])(photoProject(potHome)), home: potHome.toArray().map((v) => +v.toFixed(3)), kept: [...shelfPots.values()].filter((e) => e.pot.group.parent).map((e) => e.pot.group.position.toArray().map((v) => +v.toFixed(3))) }),
     // screen point on the pot's wall at height fraction t (side +1 = right of axis)
     at(t, side = 1, out = 0) {
       const p = pot.p, s = pot.group.scale.x, r = profileR(p.R, t) * s + out, right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0).setY(0).normalize();

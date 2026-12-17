@@ -81,7 +81,8 @@ I did no user research. Nothing below is a user study I ran.
 - **[H]** If the pot shares the photograph's camera, light and shadow, people read it as standing in that room, and that belief is what makes a photographed studio feel like a place and not a backdrop.
 - **[H]** Softening the photo away from the wheel as you lean in reads as a lens focusing on the clay, not as a low-resolution image.
 - **[H]** Hiding all chrome during camera moves makes the moves feel like leaning in, not loading.
-- **[H]** Revealing the fired piece back on the wheel where it was made, in the same light, makes the transformation easier to see than moving it somewhere new.
+- **[H, replaced]** I first assumed that showing the fired piece back on the wheel, in the same light, would make the transformation easiest to see. The project owner questioned this on first use: a finished pot doesn't go back on the wheel. That is one person's reaction, not a study, but it matches studio practice (the wheel is for wet work, finished ware goes to the shelf). So the hypothesis is now:
+- **[H]** A finished piece belongs on the shelf with the studio's own pots. There it reads as *done*, and as part of the place. Over several visits the shelf fills with your work. That is a quiet, visible record of making, with no counters.
 
 ---
 
@@ -139,6 +140,12 @@ The other variants in the zip (`studio-wide-v1`, `studio-portrait-v1`, `studio.w
 
 - A camera calibrated to each photograph. The bat's ellipse was measured in the image (about 8° viewing elevation; 163 px across in the wide photo, 125 px in portrait) to set the camera, so the pot stands on the photographed bat at the right scale and angle. Zooming crops the photo and the 3D projection together, so they cannot drift.
 - Real shadow and contact occlusion from the pot onto the photographed bat, from a light matched to the window. Reflections in glaze come from the studio photo.
+- **Finished work goes on the photographed shelves.** The boards were measured in both photographs: each board's top edge, thickness and clear height, and the free stretches between the studio's own pots. The boards were then given an invisible 3D body at the shelf's measured distance (about 1.2 m behind the wheel in the wide photo). That body hides whatever stands behind the wood, and catches contact shading.
+  - Out of the kiln, your piece goes to the free spot nearest eye level.
+  - The pieces you keep (the newest seven) stand in the remaining free spots. They are all real 3D pieces rebuilt from their saved shape and glaze data.
+  - A piece is never scaled to fit. If it is too tall or too wide for any free spot, it stays by the wheel, and a caption says so.
+  - "Turn over" takes the piece off the board and turns it in front of the shelf, clear of the boards above and below, then sets it down on its rim.
+  - Tap a kept piece at the door to pick it up. On a phone, the shelf sheet has "Stand up and see them on the shelf".
 - Depth of field: when you sit at the wheel, the photo softens away from the clay.
 - Firing ritual in a separate kiln room. The photos contain no kiln, so you cross to it through a short fade:
   - You close the door. The temperature rises and falls with real milestones (573° quartz inversion, cone 6), and the kiln glows and pings as it cools.
@@ -160,9 +167,9 @@ The other variants in the zip (`studio-wide-v1`, `studio-portrait-v1`, `studio.w
 
    No mode, no slider.
 3. **Sculpting can't move the view.** One finger on the clay only shapes. One finger off the clay does nothing at the wheel. Pinch zooms. The framing is frozen while you touch the clay. The page never scrolls (`touch-action: none`).
-4. **The firing is a ritual and the reveal is a real change.** Raw glaze is chalky and dull. After the firing it is glossy, deep and broken over your carved lines, and you see it back on the wheel where you made it.
+4. **The firing is a ritual and the reveal is a real change.** Raw glaze is chalky and dull. After the firing it is glossy, deep and broken over your carved lines, and it comes out of the kiln onto the photographed shelf, standing among the studio's own pots.
 5. **Progressive disclosure.** One caption at a time, and only the first time. The first instruction is a ghost finger on the clay, with no text panel.
-6. **Ownership.** You sign the foot and name the piece, and it goes on your shelf. No points, streaks or notifications.
+6. **Ownership.** You sign the foot and name the piece. It stands on the real shelf in the photograph, and every piece you keep is still there next time you walk in. Tap one at the door to pick it up again. No points, streaks or notifications.
 7. **The UI recedes.** All chrome hides during camera moves. A 44 px minimum target applies everywhere. Controls are within thumb reach.
 
 ---
@@ -181,18 +188,32 @@ One script (`journey.js`, kept out of the repo) runs every step:
 4. go to the kiln, fire, skip ahead, open, bring the piece back
 5. turn it over and back, open the photo sheet and close it with Escape
 6. keep it, then open the shelf
+7. "Make another" (the finished piece must stay in the same spot on the shelf while fresh clay appears on the wheel)
+8. stand up and look at the studio from the door
 
 It screenshots each step and records every console error and page error.
 
-| Viewport | Steps completed | Console / page errors | Escape closes sheet | Wheel-view fps (software WebGL) |
-|---|---|---|---|---|
-| 360×800 | 17 / 17 | 0 | yes | 18.7 |
-| 390×844 | 17 / 17 | 0 | yes | 19.7 |
-| 430×932 | 17 / 17 | 0 | yes | 20.0 |
-| 768×1024 | 17 / 17 | 0 | yes | 12.0 |
-| 1440×900 | 17 / 17 | 0 | yes | 8.0 |
+| Viewport | Steps completed | Console / page errors | Escape closes sheet | Piece placed on a shelf, and still in the same spot after "Make another" | Wheel-view fps (software WebGL) |
+|---|---|---|---|---|---|
+| 360×800 | 19 / 19 | 0 | yes | yes | 19.0 |
+| 390×844 | 19 / 19 | 0 | yes | yes | 17.3 |
+| 430×932 | 19 / 19 | 0 | yes | yes | 18.3 |
+| 768×1024 | 19 / 19 | 0 | yes | yes | 11.0 |
+| 1440×900 | 19 / 19 | 0 | yes | yes | 5.3 |
 
-For comparison, the previous version measured about 4–7 fps in the same software renderer. Load to first frame from a local file takes a few seconds, most of it decoding the embedded photographs and three.js. The file is 2.3 MB, compared with 2.9 MB before.
+These fps numbers are noisy because the CPU is shared. At 1440×900, a back-to-back rerun measured 7.3 fps for this build and 6.7 fps for the build before the shelves were added, so the shelves don't slow the wheel view. The previous version measured about 4–7 fps in the same software renderer.
+
+### Shelf checks (390×844 and 1440×900)
+
+A second script seeds two kept pieces (a low bowl and a tall vase) and a fired draft, then:
+
+- Checks that, at the door, the kept pieces are visible standing on the photographed boards.
+- Checks that "Back to your piece" puts the draft on the free board nearest eye level, with the vase beside it. The foot projects onto the photographed board edge (photo pixel row 536 against the measured edge at 535).
+- Turns it over and back. The piece reaches upside-down, resting on its rim, at 0.107 m lift (its fired height).
+- Checks that "Make another" leaves it on the shelf, and that three pieces are counted on the arrival note.
+- Taps the vase at the door. That opens it in the keep view at the exact spot where it stood.
+
+0 errors at both sizes. Load to first frame from a local file takes a few seconds, most of it decoding the embedded photographs and three.js. The file is 2.3 MB, compared with 2.9 MB before.
 
 ### Reliability checks (390×844, touch events sent through the Chrome DevTools Protocol)
 
@@ -219,6 +240,7 @@ In a test-only mode (`?calib`), a red 3D circle of the bat's radius is drawn on 
 - The kiln door opened toward the camera and hid the piece. A glow plane covered the kiln mouth and turned black when the door opened, so the reveal shot was black. This was in the earlier procedural kiln and was fixed before it moved to the kiln room.
 - The clay reached its maximum height after two pulls. It now rises at about half the finger's travel, and stops once your finger passes the rim.
 - Escape did not close the photo sheet when focus was on its checkbox (found at 1440×900).
+- The first shelf placement floated about 20 photo pixels above the board in the portrait photo. The cause was that the photo camera's optical axis runs through the wheel, not the centre of the image; shelf rays now use the same offset as the crop.
 - The depth-of-field shader made the wheel view about 7× slower than the arrival in software rendering. Replaced by a pre-blurred copy: 1.7 → about 7 fps (arrival is about 11 fps) at 1440×900.
 
 ### Remaining limitations, honestly
@@ -228,6 +250,12 @@ In a test-only mode (`?calib`), a red 3D circle of the bat's radius is drawn on 
 - **The kiln is a different space.** The photos contain no kiln, so the firing happens in a small 3D kiln room reached through a short fade. It is a deliberate scene change, not a continuous camera move.
 - **Fixed light.** The photo is golden-hour light, and the pot's lighting is matched to it. Light does not follow the real time of day.
 - **Shadow edge.** The pot's shadow is received only on the bat's top surface. A very wide pot's shadow stops at the bat edge and does not fall onto the splash pan.
+- **Shelf limits.**
+  - The shelf holds the newest seven kept pieces, and only where there is genuinely free board. With large pieces that can be fewer. The rest are in the shelf sheet.
+  - The shelf's dimmer light is a fixed tint, set by eye against the photographed pots on the same boards. It is not measured.
+  - On a shelf, the shadow is soft contact shading. The window light falls toward the camera, so a true cast shadow would land on the board's top, which is almost edge-on in the photo.
+  - Pieces are shown about 30% smaller than at the wheel, because the shelf really is further away. Close inspection is limited by the photo's resolution.
+  - Turning a piece over lifts it in the air with no visible hands.
 - **Real devices.** Untested on physical phones. Touch was tested with emulated touch events only.
 - **Audio.** It is synthesised, so it doesn't play until the first tap (browser policy). I couldn't listen to it in this environment. It was checked only for errors.
 - **Accessibility.**

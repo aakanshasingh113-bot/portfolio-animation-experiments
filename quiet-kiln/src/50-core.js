@@ -38,23 +38,27 @@ function resize() {
   insets.top = $('#titleCard').hidden ? 64 : Math.min(170, $('#titleCard').getBoundingClientRect().bottom + 14);
   document.documentElement.style.setProperty('--dock-h', (dock.hidden ? 0 : dock.getBoundingClientRect().height) + 'px');
   const next = w / h < .88 ? PHOTOS.portrait : PHOTOS.wide;
-  if (next !== P) { P = next; S.setPhoto(P); if (PHOTO_VIEWS.has(view) && !flight) Object.assign(crop, poseFor(view)); }
+  if (next !== P) { P = next; S.setPhoto(P); buildShelfBodies(); layoutShelf(); if (PHOTO_VIEWS.has(view) && !flight) Object.assign(crop, poseFor(view)); }
   needsRender = true;
 }
 
 // ---- Photo framing.
 const ppm = () => P.pr / BAT_R;                                    // photo pixels per metre at the wheel
 const coverScale = () => Math.max(innerWidth / P.w, innerHeight / P.h);
-const potAnchor = { wheel: () => new THREE.Vector3(0, WHEEL_TOP, 0), keep: () => new THREE.Vector3(0, WHEEL_TOP + .001, 0), kiln: () => new THREE.Vector3(KILN.x, KILN_SHELF_Y, KILN.z + .02) };
+const potAnchor = { wheel: () => new THREE.Vector3(0, WHEEL_TOP, 0), keep: () => potHome.clone(), kiln: () => new THREE.Vector3(KILN.x, KILN_SHELF_Y, KILN.z + .02) };
 potAnchor.plinth = potAnchor.keep;
+// Frame the piece wherever it stands (on the bat or on a shelf board): project its middle
+// into the photograph and zoom the crop so it fills a comfortable part of the screen.
 function potFrame(fill) {
-  const p = pot.p, sc = pot.group.scale.x, flip = view === 'keep' && flipAmt > .5;
-  const H = p.H * sc + (flip ? .03 : 0), W = Math.max(...p.R) * 2 * sc + .05, s0 = coverScale(), k = ppm() * s0;
-  const avail = Math.max(120, innerHeight - insets.top - insets.bottom);
-  const portrait = P === PHOTOS.portrait, zMax = portrait ? 4.4 : 3.6;
+  const p = pot.p, sc = pot.group.scale.x, keep = view === 'keep', base = keep ? potHome : potAnchor.wheel();
+  const H = p.H * sc, W = Math.max(...p.R) * 2 * sc + .05, s0 = coverScale();
+  const mid = photoProject(new THREE.Vector3(base.x, base.y + (keep ? potLift * .5 : 0) + H * .48, base.z + (keep ? potOut : 0)));
+  const k = mid.k * s0, avail = Math.max(120, innerHeight - insets.top - insets.bottom);
+  // On a shelf the piece is shown with its neighbours, and they share its focus (same distance).
+  const shelf = keep && potOnShelf, portrait = P === PHOTOS.portrait, zMax = portrait ? 4.4 : 3.6;
+  if (shelf) fill *= .7;
   const z = clamp(Math.min(avail * fill / ((H + .045) * k), innerWidth * .78 / (W * k)), 1.8, zMax) * rig.zoom;
-  const lift = view === 'keep' ? Math.sin(Math.PI * flipAmt) * .08 + (flip ? p.H * sc : 0) * .5 : 0;
-  return { z, fx: P.cx, fy: P.cy - (H * .48 + lift) * ppm() * Math.cos(Math.asin(P.ratio)), ax: .5, ay: (insets.top + avail * .52) / innerHeight, blur: clamp((z - 1.4) * .9, 0, 2.4) };
+  return { z, fx: mid.u, fy: mid.v, ax: .5, ay: (insets.top + avail * .52) / innerHeight, blur: shelf ? clamp((z - 2) * .25, 0, .6) : clamp((z - 1.4) * .9, 0, 2.4) };
 }
 function poseFor(name) {
   if (name === 'arrival') {
