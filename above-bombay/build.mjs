@@ -1,8 +1,38 @@
 import fs from 'node:fs';
 import { build } from 'esbuild';
+import path from 'node:path';
+// node build.mjs          -> dist/index.html, fully self-contained
+// node build.mjs --split  -> site/ with plates as separate files (smaller first load)
+const split = process.argv.includes('--split');
+const outDir = split ? 'site' : 'dist';
+const plates = {};
+for (const dir of ['desktop', 'mobile', 'rooms'])
+  for (const f of fs.readdirSync('plates/' + dir).filter((f) => f.endsWith('.webp'))) {
+    const id = dir + '/' + f.slice(0, -5);
+    if (split) {
+      fs.mkdirSync(path.join(outDir, 'plates', dir), { recursive: true });
+      fs.copyFileSync('plates/' + id + '.webp', path.join(outDir, 'plates', id + '.webp'));
+      plates[id] = 'plates/' + id + '.webp';
+    } else
+      plates[id] =
+        'data:image/webp;base64,' + fs.readFileSync('plates/' + id + '.webp').toString('base64');
+  }
 let code = (
   await build({
     define: {
+      BOMBAY_PLATES: JSON.stringify(plates),
+      // Supplied material swatches, reduced to chips for the Interiors panel.
+      BOMBAY_SWATCHES: JSON.stringify(
+        Object.fromEntries(
+          fs
+            .readdirSync('swatches/chips')
+            .filter((f) => f.endsWith('.webp'))
+            .map((f) => [
+              f.slice(0, -5),
+              'data:image/webp;base64,' + fs.readFileSync('swatches/chips/' + f).toString('base64'),
+            ]),
+        ),
+      ),
       BOMBAY_ASSETS: JSON.stringify(
         Object.fromEntries(
           fs
@@ -39,8 +69,7 @@ for (let f of ['manrope', 'cormorant-garamond'])
       )
       .toString('base64'),
   );
-fs.mkdirSync('dist', { recursive: true });
-fs.writeFileSync('dist/index.html', s);
+fs.mkdirSync(outDir, { recursive: true });
 const licenses = [
   'three',
   '@fontsource/manrope',
@@ -51,4 +80,4 @@ const licenses = [
       lib + '\n' + fs.readFileSync('node_modules/' + lib + '/LICENSE', 'utf8'),
   )
   .join('\n\n');
-fs.writeFileSync('dist/index.html', s + '\n<!--\n' + licenses + '\n-->');
+fs.writeFileSync(outDir + '/index.html', s + '\n<!--\n' + licenses + '\n-->');

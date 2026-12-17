@@ -1,5 +1,5 @@
 // Matched camera positions for before/after comparisons.
-// node shots.mjs <html> <outdir> [width height] [only-substring]
+// node shots.mjs <html> <outdir> [width height] [name regex]
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -49,7 +49,7 @@ const shots = [
   ['24-bath2', 10, 16.5, false, 'Bath 3'],
 ];
 for (const [name, p, hour, rain, where] of shots) {
-  if (only && !name.includes(only)) continue;
+  if (only && !new RegExp(only).test(name)) continue;
   const t0 = Date.now();
   const data = await page.evaluate(
     async ({ p, hour, rain, where }) => {
@@ -59,6 +59,9 @@ for (const [name, p, hour, rain, where] of shots) {
         else review.place?.(...where);
         if (!review.place && Array.isArray(where)) review.jump('Living room');
       }
+      if (where) review.render(0.05);
+      else review.step(p, 20);
+      await review.loads();
       // settle weather/time lerps and shadows
       for (let i = 0; i < 6; i++) {
         if (!where) review.step(p, 20 + i * 0.05);

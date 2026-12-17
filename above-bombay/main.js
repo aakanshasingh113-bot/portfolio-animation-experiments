@@ -1,6 +1,11 @@
 import { mirrors } from './mirror.js';
 let mirrorView;
 import { lens } from './lens.js';
+import { plates } from './plates.js';
+const SWATCH = typeof BOMBAY_SWATCHES === 'undefined' ? {} : BOMBAY_SWATCHES;
+let photo,
+  captureRT = null,
+  shots = [];
 let finish;
 import { loadMaps, maps } from './assets.js';
 import { walking } from './movement.js';
@@ -240,6 +245,7 @@ function init() {
   ];
   walker = walking(g, flat, clear, () => ({ x, z, actions, quiet }), toast);
   mirrorView = mirrors(g, rooms, renderer);
+  photo = plates(renderer, capturePlate);
   sun.castShadow = true;
   Object.assign(sun.shadow.camera, {
     left: -19,
@@ -274,13 +280,18 @@ function init() {
     ),
   );
   scene.add(outline);
+  // Reference captures for the photographic plates, in the photographed palette.
+  renderer.shadowMap.needsUpdate = true;
+  render(0);
+  if (style !== 'Milano') flat.apply('Milano');
+  photo.captureAll();
+  if (style !== 'Milano') flat.apply(style);
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
     fallback();
   });
   canvas.addEventListener('webglcontextrestored', () => location.reload());
   updateUI();
-  frame(0);
 }
 const sunset = C('#ff994b'),
   wetTint = C('#cfdaed'),
@@ -481,7 +492,42 @@ function render(dt) {
       !renderer.shadowMap.needsUpdate
     );
   cam.near = 0.045 + 0.405 * (1 - curve((p - 3) / 3));
+  cam.updateMatrixWorld();
+  shots =
+    photo && !captureRT && !window.__noplates
+      ? photo.update(cam, dt, {
+          tall: cam.aspect < 0.9,
+          doll,
+          inside,
+          palette: style,
+          quiet,
+          instant: quiet || window.__benchmark || dt === 0,
+          warm: true,
+        })
+      : [];
+  // Near a plate, frame the lens so the photograph fills the screen (cover fit).
+  const lead = shots[shots.length - 1];
+  if (lead && cam.aspect > lead.aspect) {
+    const t = Math.tan((cam.fov * pi) / 360) * (lead.aspect / cam.aspect);
+    cam.fov += ((Math.atan(t) * 360) / pi - cam.fov) * lead.weight;
+  }
   cam.updateProjectionMatrix();
+  // Some photographs frame the scene slightly differently from the model (the
+  // image maker stretched them). Their plate lens carries that correction; near
+  // the plate the live lens takes it on too, so the photograph fills the screen.
+  const fitter = captureRT ? capturing : lead;
+  if (fitter && fitter.fit) {
+    const w = captureRT ? 1 : lead.weight,
+      [sx, tx, sy, ty] = fitter.fit,
+      e = cam.projectionMatrix.elements,
+      kx = 1 + (sx - 1) * w,
+      ky = 1 + (sy - 1) * w;
+    e[0] *= kx;
+    e[8] = e[8] * kx - tx * w;
+    e[5] *= ky;
+    e[9] = e[9] * ky - ty * w;
+    cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+  }
   cam.updateMatrixWorld();
   if (!inside) doorAmount = opening(p, cam.aspect, orbit, zoom);
   else doorAmount += clamp((sliding ? 1 : 0) - doorAmount, -dt / 1.8, dt / 1.8);
@@ -519,7 +565,55 @@ function render(dt) {
   }
   mirrorView(x, z, p === 10 && !doll);
   weather(dt);
-  finish(scene, cam, curve((p - 4) / 3), quality);
+  if (captureRT) {
+    renderer.setRenderTarget(captureRT);
+    renderer.render(scene, cam);
+    renderer.setRenderTarget(null);
+    return;
+  }
+  finish(scene, cam, curve((p - 4) / 3), quality, shots, {
+    time: quiet ? 0 : elapsed,
+    // Plates are photographed at 16:30, dry, lamps on. Away from that state they
+    // take on the light of the live scene.
+    relight: clamp(
+      Math.abs(solarTime - 16.5) * 0.9 + weatherMix * 1.2 + (1 - lampMix) * 0.8,
+    ),
+    wet: weatherMix,
+  });
+}
+// Render the reference view of one photographic plate into its target.
+let capturing = null;
+function capturePlate(pl, rt) {
+  capturing = pl;
+  const keep = [p, target, x, z, yaw, pitch, doll, doorAmount, sliding, cam.aspect, curtainAmount, guide, lookX, lookY];
+  doll = false;
+  guide = null;
+  lookX = lookY = 0;
+  cam.aspect = pl.aspect;
+  if (pl.p !== undefined) {
+    p = target = pl.p;
+  } else {
+    p = target = 10;
+    const at = pl.at || [...points[pl.room].slice(0, 3), -0.1];
+    [x, z, yaw, pitch] = at;
+    sliding = true;
+    doorAmount = 1;
+  }
+  captureRT = rt;
+  render(0);
+  captureRT = null;
+  capturing = null;
+  // Record the plate lens exactly as it was used, before the live lens returns.
+  const shot = {
+    vp: new T.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse),
+    position: cam.position.clone(),
+    dir: cam.getWorldDirection(new T.Vector3()),
+    near: cam.near,
+    far: cam.far,
+  };
+  [p, target, x, z, yaw, pitch, doll, doorAmount, sliding, cam.aspect, curtainAmount, guide, lookX, lookY] = keep;
+  cam.updateProjectionMatrix();
+  return shot;
 }
 let autoQuality = true,
   samples = [];
@@ -938,6 +1032,8 @@ window.review = {
     render(0.09);
   },
   jump: (n) => jump(n, false, true),
+  loads: () => photo.pending(),
+  plates: () => shots.map((o) => [o.id, +o.weight.toFixed(3), +o.dist.toFixed(3)]),
   place(a, b, c, d = -0.05) {
     jump('Living room', false, true);
     [x, z, yaw, pitch] = [a, b, c, d];
@@ -1091,11 +1187,36 @@ function openPanel(a) {
             'style' + k,
             k + (style === k ? ' •' : ''),
             v
-              .map((c) => '<i class="sw" style="background:' + c + '"></i>')
+              .map((c, i) => {
+                // Timber, stone and upholstery chips show the supplied swatch
+                // photographs, tinted the way the palette tints the 3D surfaces.
+                const img = SWATCH[['Walnut', 'Travertine', 'Boucle', null, 'Boucle'][i]];
+                return (
+                  '<i class="sw" style="background:' +
+                  c +
+                  (img ? ' url(' + img + ') center/cover;background-blend-mode:multiply' : '') +
+                  '"></i>'
+                );
+              })
               .join(''),
           ),
         )
         .join('') +
+      '<p>Materials of the residence</p><div class="mats">' +
+      [
+        ['Marble', 'Calacatta marble'],
+        ['Travertine', 'Travertine'],
+        ['Walnut', 'Walnut'],
+        ['Boucle', 'Bouclé'],
+        ['facade-0', 'Façade bay I'],
+        ['facade-1', 'Façade bay II'],
+        ['facade-2', 'Façade bay III'],
+        ['facade-3', 'Façade bay IV'],
+      ]
+        .filter(([k]) => SWATCH[k])
+        .map(([k, l]) => '<figure><img alt="" src="' + SWATCH[k] + '"><figcaption>' + l + '</figcaption></figure>')
+        .join('') +
+      '</div>' +
       row('save', 'Save palette on this device') +
       row('curtain', 'Living room curtains', drapes ? 'Open' : 'Close') +
       row('slide', 'Terrace doors', sliding ? 'Close' : 'Open') +
@@ -1725,8 +1846,11 @@ function fallback() {
   );
 }
 loadMaps()
-  .then(() => {
+  .then(async () => {
     init();
+    // The opening plate must be resident before the first frame is shown.
+    await photo.warm(innerWidth / innerHeight < 0.9);
+    frame(0);
     window.ready = true;
   })
   .catch((e) => {
