@@ -184,7 +184,15 @@ One script (`journey.js`, kept out of the repo) runs every step:
 
 It screenshots each step and records every console error and page error.
 
-RESULTS_TABLE
+| Viewport | Steps completed | Console / page errors | Escape closes sheet | Wheel-view fps (software WebGL) |
+|---|---|---|---|---|
+| 360×800 | 17 / 17 | 0 | yes | 18.7 |
+| 390×844 | 17 / 17 | 0 | yes | 19.7 |
+| 430×932 | 17 / 17 | 0 | yes | 20.0 |
+| 768×1024 | 17 / 17 | 0 | yes | 12.0 |
+| 1440×900 | 17 / 17 | 0 | yes | 8.0 |
+
+For comparison, the previous version measured about 4–7 fps in the same software renderer. Load to first frame from a local file takes a few seconds, most of it decoding the embedded photographs and three.js. The file is 2.3 MB, compared with 2.9 MB before.
 
 ### Reliability checks (390×844, touch events sent through the Chrome DevTools Protocol)
 
