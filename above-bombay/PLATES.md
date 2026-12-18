@@ -24,6 +24,9 @@ Each supplied view is treated as a photograph taken by a real camera standing so
    - The flight plates for the current screen orientation are decoded before the experience starts.
    - Room photographs load when you come near and are released after six idle seconds.
    - Phones and narrow windows (aspect below 0.9) use the phone set. Rotating the device switches set without losing journey progress or room.
+7. **In-between screens.** The original camera rail blends between the phone and desktop framings for in-between shapes such as tablets. While the approach photographs are in use, the camera follows the rail of the set it shows, so it stands where those photos were taken.
+   - The lens then fills the screen with the photograph, cropping at most a fifth of its height.
+   - Where a photograph ends inside the view, it continues as a soft mirror image and dissolves into the live scene. This happens at the sides on a tablet, and above and below landscape room photos on a phone.
 
 ## Every supplied image and its use
 
@@ -108,5 +111,6 @@ Raw rows are in `evidence/photo-before.json` and `evidence/photo-after.json`.
 - **Rooms without a supplied photo are 3D only:** secondary baths, the powder room, service areas, the gallery, and views facing away from the photographed direction (for example looking back from the living room).
 - **The interior photographs show the Milano palette.** Choosing another palette switches the interior and close façade photos off, so the colours you choose are what you see.
 - **On portrait screens the landscape room photos cover the middle of the view.** Above and below them the 3D room continues, with a soft blend.
+- **On tablets in portrait the approach photos keep their full height, so the outer edges of the screen are live 3D city.** These edges look softer and hazier than the photograph.
 - **Approximate fits.** The phone lens corrections were measured by eye from matching features and are approximate. Bedroom 4 uses the Bedroom 2 photo although its furniture differs.
 - **No GPU numbers.** Frame rate on real phones and laptops has not been measured here.

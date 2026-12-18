@@ -28,15 +28,20 @@ Branch: `claude/affectionate-gates-abe522`. Everything below is committed and pu
 - **Measurements** (software renderer only) are in `PLATES.md` and `evidence/photo-*.json`.
 - **Docs.** `PLATES.md` covers the method, every supplied image and its use, tests, measurements and limitations. `README.md` and `ARCHITECTURE.md` are updated.
 
+## Done on day 2
+
+- The `shots/viewports/` screenshots were refreshed with every fix.
+- **Tablet fix.** Tablets (for example 768×1024) previously stood between the phone and desktop camera positions, which caused a pale band and dots on the sea and a cropped tower. The camera now follows the rail of the photo set it shows.
+- **Edges.** Photo crops are limited to a fifth of the height, and photo edges continue as a soft mirror image instead of a hard line or streaks. This fixes the Sea terrace sky on phones.
+- **Tests.** controls 0 differences, the device log identical, rotation state preserved, and validate passing, all after these changes.
+
 ## Pending / next ideas
 
-1. `shots/viewports/` was captured shortly before the last two small fixes: exterior plates off inside, and a tighter arrival-plate range. Re-run it to refresh:
-   `node shots.mjs dist/index.html shots/viewports/<WxH> W H '^(01|03|05|06|07|08|10|12|17|20)'`
-2. The mid-flight city still looks projection-mapped in places. A possible improvement is per-plate fade-out by reprojection error, or more intermediate flight plates if more images are supplied.
-3. The glass doors double up briefly in the balcony → entrance crossfade.
-4. Rooms with no supplied photo stay 3D: secondary baths, powder room, gallery, service rooms, reverse views. More images would fill these.
-5. The phone lens corrections (`fit` in `plates.js`) were measured by eye. They could be refined with feature matching against the 3D at the plate pose.
-6. Measure on a real phone and laptop GPU. Only software-renderer numbers exist.
+1. The mid-flight city still looks projection-mapped in places. A possible improvement is per-plate fade-out by reprojection error, or more intermediate flight plates if more images are supplied.
+2. The glass doors double up briefly in the balcony → entrance crossfade.
+3. Rooms with no supplied photo stay 3D: secondary baths, powder room, gallery, service rooms, reverse views. More images would fill these.
+4. The phone lens corrections (`fit` in `plates.js`) were measured by eye. They could be refined with feature matching against the 3D at the plate pose.
+5. Measure on a real phone and laptop GPU. Only software-renderer numbers exist.
 
 ## Commands
 

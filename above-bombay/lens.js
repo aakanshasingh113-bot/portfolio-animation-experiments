@@ -64,10 +64,11 @@ export function lens(renderer) {
   vec2 e=min(uv,1.-uv);
   float m=mix(sky?.22:.07,.0004,trust);
   float edge=smoothstep(0.,m,e.x)*smoothstep(0.,m,e.y);
-  // Room photographs are landscape; on a portrait screen they end above and
-  // below the view. Let their edge run on a little and dissolve into the model
-  // instead of stopping on a hard line.
-  if(k.w<1.5&&!sky)edge=smoothstep(-.06,0.,e.x)*smoothstep(-.06,0.,e.y);
+  // Where a photograph ends inside the view (landscape rooms on a portrait
+  // screen, the portrait set on a tablet) let its edge run on a little and
+  // dissolve into the live scene instead of stopping on a hard line.
+  float runOn=smoothstep(-.06,0.,e.x)*smoothstep(-.06,0.,e.y);
+  edge=mix(edge,runOn,k.w<1.5?1.:trust);
   float wt=sky?k.z:k.x;
   if(edge<=0.||wt<=0.)return 0.;
   float seen=1.;
@@ -104,6 +105,8 @@ export function lens(renderer) {
                cos(P.z*.067+time*.91)+sin(P.x*.051-P.z*.029-time*1.31));
    uv+=w*mix(.0009,.00035,k)*vec2(.6,1.);
   }
+  // Beyond the frame, continue the photograph as a mirror image (soft run-on).
+  uv=1.-abs(1.-abs(uv));
   vec3 ph=toLin(texture2D(photo,(k.w>.5&&k.w<1.5)?vec2(1.-uv.x,uv.y):uv).rgb);
   vec3 rb=textureLod(ref,uv,3.5).rgb;
   vec3 ratio=(nowB+.012)/(rb+.012);

@@ -474,7 +474,7 @@ function render(dt) {
     cam.rotation.set(pitch, yaw, 0, 'YXZ');
     cam.fov = 67 + 12 * clamp((1.2 - cam.aspect) / 0.65);
   } else {
-    let [a, b, c, u, v, f] = path(p, cam.aspect, orbit, zoom);
+    let [a, b, c, u, v, f] = path(p, railAspect(), orbit, zoom);
     cam.position.set(a, b, c);
     cam.rotation.set(v, u, 0, 'YXZ');
     cam.fov = f;
@@ -508,7 +508,11 @@ function render(dt) {
   // Near a plate, frame the lens so the photograph fills the screen (cover fit).
   const lead = shots[shots.length - 1];
   if (lead && cam.aspect > lead.aspect) {
-    const t = Math.tan((cam.fov * pi) / 360) * (lead.aspect / cam.aspect);
+    // Fill the screen with the photograph, but never crop away more than a
+    // fifth of its height (tablets showing the portrait set): beyond that the
+    // live scene continues at the sides and the photograph dissolves into it.
+    const fill = Math.min(cam.aspect, lead.aspect / 0.8);
+    const t = Math.tan((cam.fov * pi) / 360) * (lead.aspect / fill);
     cam.fov += ((Math.atan(t) * 360) / pi - cam.fov) * lead.weight;
   }
   cam.updateProjectionMatrix();
@@ -529,7 +533,7 @@ function render(dt) {
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
   }
   cam.updateMatrixWorld();
-  if (!inside) doorAmount = opening(p, cam.aspect, orbit, zoom);
+  if (!inside) doorAmount = opening(p, railAspect(), orbit, zoom);
   else doorAmount += clamp((sliding ? 1 : 0) - doorAmount, -dt / 1.8, dt / 1.8);
   if (quiet) doorAmount = inside && sliding ? 1 : inside ? 0 : doorAmount;
   let op = inside ? ease(doorAmount) : doorAmount;
@@ -583,6 +587,14 @@ function render(dt) {
 }
 // Render the reference view of one photographic plate into its target.
 let capturing = null;
+// The approach photographs were taken from the phone rail (portrait) and the
+// desktop rail (landscape). In-between screens such as tablets follow the rail
+// of the photograph set they show, so they stand where those cameras stood;
+// the lens fit then frames the photograph for the screen.
+function railAspect() {
+  if (captureRT || window.__noplates || !photo) return cam.aspect;
+  return cam.aspect < 0.9 ? Math.min(cam.aspect, 0.55) : Math.max(cam.aspect, 1.2);
+}
 function capturePlate(pl, rt) {
   capturing = pl;
   const keep = [p, target, x, z, yaw, pitch, doll, doorAmount, sliding, cam.aspect, curtainAmount, guide, lookX, lookY];
