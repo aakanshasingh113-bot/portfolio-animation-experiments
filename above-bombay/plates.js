@@ -77,6 +77,9 @@ export function plates(renderer, capture) {
       src,
       flight: def.p !== undefined,
       rt,
+      rtNow: null,
+      litKey: '',
+      relight: 0,
       vp: new T.Matrix4(),
       pos: new T.Vector3(),
       dir: new T.Vector3(),
@@ -133,7 +136,35 @@ export function plates(renderer, capture) {
     return c.loading;
   }
   let set = 'wide';
-  // Weights for the current camera. Returns at most two plates, weakest first.
+  // How much of the screen the photographs N and F cover between them, sampled
+  // on a 3x3 grid of view rays (1 = every sample falls inside a picture or its
+  // soft mirrored margin).
+  const ray = new T.Vector3(),
+    pt = new T.Vector4();
+  function coverage(cam, plates) {
+    let worst = 1;
+    for (let j = -1; j <= 1; j++)
+      for (let i = -1; i <= 1; i++) {
+        ray.set(i * 0.98, j * 0.98, 0.5).unproject(cam).sub(cam.position).normalize();
+        let best = 0;
+        for (const pl of plates) {
+          // Rooms: rays meet walls a few metres away; flights: the tower.
+          const reach = pl.flight ? cam.position.distanceTo(ARRIVAL) + 2 : 3;
+          const r = ray.clone().multiplyScalar(reach).add(cam.position);
+          pt.set(r.x, r.y, r.z, 1).applyMatrix4(pl.vp);
+          if (pt.w <= 0) continue;
+          const u = pt.x / pt.w * 0.5 + 0.5,
+            v = pt.y / pt.w * 0.5 + 0.5;
+          const over = Math.max(0, -Math.min(u, 1 - u, v, 1 - v));
+          best = Math.max(best, 1 - smooth(0.04, 0.13, over));
+        }
+        worst = Math.min(worst, best);
+      }
+    return worst;
+  }
+  // Choose up to two photographs for the current camera and how much of the
+  // frame is photographic. The frame is either photograph or live scene as a
+  // whole: the two never split the screen.
   function update(cam, dt, opts) {
     set = opts.tall ? 'tall' : 'wide';
     cam.getWorldDirection(fwd);
@@ -143,66 +174,79 @@ export function plates(renderer, capture) {
       const own = pl.set ? pl.set === set : true;
       const dist = cam.position.distanceTo(pl.pos) / pl.scale;
       pl.dist = dist;
-      pl.trust = 1 - smooth(0.005, 0.09, dist);
       let w = 0;
       if (own && !opts.doll) {
         if (pl.flight) {
-          // Hold the photograph across most of its leg; step aside only when the
-          // camera has come so close that the plate would be visibly magnified.
+          // Hold the photograph across its leg; step aside only when the camera
+          // has come so close that the plate would be visibly magnified.
           const mag = pl.subject / Math.max(1, cam.position.distanceTo(ARRIVAL) + 2);
-          w = (1 - smooth(1.0, 1.9, dist)) * (1 - smooth(2.1, 3.6, mag));
-          // Inside the glass line the photographed chandelier and doors do not
-          // match the model closely enough to carry across the leg: hand over
-          // to the rendered room between the two photographed poses.
-          if (pl.p > 9) w *= 1 - smooth(0.12, 0.42, dist);
-          // Once walking inside, the approach photographs have done their job.
+          // Reprojection stays clean only close to the pose; further along the
+          // leg the next photograph (or, where none was supplied yet, the live
+          // scene as a whole frame) takes over.
+          w = (1 - smooth(0.12, 0.32, dist)) * (1 - smooth(2.1, 3.6, mag));
           if (opts.inside) w = 0;
+          pl.score = dist;
         } else {
-          w = 1 - smooth(pl.at ? 0.06 : 0.22, pl.at ? 0.28 : 0.8, dist);
-          w *= smooth(0.05, 0.55, fwd.dot(kf.copy(pl.dir)));
+          // A standing point: photographs hold within about a metre of it.
+          w = 1 - smooth(0.25, 0.6, dist);
           if (pl.room && !opts.inside) w = 0;
+          // Prefer the photograph looking the way the visitor looks.
+          pl.score = dist + (1 - fwd.dot(kf.copy(pl.dir))) * 1.5;
         }
         if ((!pl.flight || pl.p > 7) && opts.palette !== 'Milano') w = 0;
       }
-      const near = own && !opts.doll && dist < (pl.flight ? 2.4 : 2.2);
+      const near = own && !opts.doll && dist < (pl.flight ? 2.4 : 1.2);
       if (near || (opts.warm && pl.set === set)) load(pl);
       if (pl.tex) pl.ready = Math.min(1, pl.ready + (opts.instant ? 1 : dt / 0.35));
       else pl.ready = 0;
-      pl.base = w * pl.ready;
-      pl.sky = 0;
-      if (own && pl.tex) live.push(pl);
+      pl.base = w;
+      pl.weight = 0;
+      if (own && pl.tex && w > 0.002) live.push(pl);
     }
     // Release photographs nobody has needed for a while (rooms mostly).
     for (const [src, c] of Object.entries(cache))
-      if (c.tex && c.idle > 6 && !src.startsWith(set === 'tall' ? 'mobile' : 'desktop')) {
+      if (c.tex && c.idle > 6 && !src.startsWith(set === 'tall' ? 'mobile' : 'desktop') && !src.startsWith('flight-' + set)) {
         c.tex.dispose();
         delete cache[src];
       }
-    // Two nearest plates with any presence. Between them, crossfade by relative
-    // distance so both photographs sit on the same geometry (no ghosted shapes).
-    const cand = live.filter((pl) => pl.base > 0.002).sort((a, b) => a.dist - b.dist);
-    let N = cand[0],
-      F = cand[1];
-    for (const pl of list) pl.weight = 0;
+    live.sort((a, b) => a.score - b.score);
+    const N = live[0],
+      F = live[1];
+    let cover = 0;
     if (N) {
-      N.weight = N.base;
-      if (F) {
-        const s = N.dist / (N.dist + F.dist + 1e-6);
-        F.weight = F.base;
-        N.weight = N.base * smooth(0.3, 0.7, 1 - s);
-      }
+      // Closer plate leads; per pixel the shader prefers whichever saw it.
+      const s = F ? N.score / (N.score + F.score + 1e-6) : 0;
+      N.weight = Math.max(0.02, 1 - s);
+      if (F) F.weight = Math.max(0.02, s);
+      const pair = F ? [N, F] : [N];
+      const presence = Math.max(N.base * N.ready, F ? F.base * F.ready * smooth(0.3, 0.5, s) : 0);
+      cover = presence * coverage(cam, pair);
     }
-    // A photographed sky only holds while the camera is near that plate's pose:
-    // further away its clouds and silhouettes no longer line up with the model,
-    // so the rendered sky dome (painted from the same supplied sky) takes over.
-    for (const pl of [N, F]) if (pl) pl.sky = pl.weight * (1 - smooth(0.12, 0.7, pl.dist));
-    return [F, N].filter((pl) => pl && (pl.weight > 0.002 || pl.sky > 0.002));
+    return { plates: [N, F].filter(Boolean), cover };
   }
   function warm(tall) {
     return Promise.all(
       list.filter((pl) => pl.set === (tall ? 'tall' : 'wide') && pl.p === 0).map(load),
     );
   }
+  // Re-capture the reference view of an active plate under the current light, so
+  // the photograph can be relit by the ratio (one plate per call, on change only).
+  function relightPlates(active, key, amount, capture) {
+    for (const pl of active) {
+      pl.relight = amount > 0.002 && pl.litKey === key ? amount : 0;
+    }
+    if (amount <= 0.002) return false;
+    const pl = active.find((o) => o.litKey !== key);
+    if (!pl) return false;
+    pl.rtNow ||= new T.WebGLRenderTarget(pl.rt.width, pl.rt.height, {
+      type: T.HalfFloatType,
+      generateMipmaps: true,
+      minFilter: T.LinearMipmapLinearFilter,
+    });
+    capture(pl, pl.rtNow);
+    pl.litKey = key;
+    return true;
+  }
   const pending = () => Promise.all(Object.values(cache).map((c) => c.loading).filter(Boolean));
-  return { list, captureAll, update, warm, load, pending };
+  return { list, captureAll, update, warm, load, pending, relightPlates };
 }

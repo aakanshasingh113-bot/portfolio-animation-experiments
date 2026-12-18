@@ -1,0 +1,1754 @@
+[
+ {
+  "id": "flight-wide/p0.75",
+  "file": "T1-flight-desktop-p0.75",
+  "kind": "flight",
+  "tier": 1,
+  "set": "wide",
+  "p": 0.75,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "flight-wide/p1.5",
+  "file": "T1-flight-desktop-p1.5",
+  "kind": "flight",
+  "tier": 1,
+  "set": "wide",
+  "p": 1.5,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "flight-wide/p2.25",
+  "file": "T1-flight-desktop-p2.25",
+  "kind": "flight",
+  "tier": 1,
+  "set": "wide",
+  "p": 2.25,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "flight-wide/p3.75",
+  "file": "T1-flight-desktop-p3.75",
+  "kind": "flight",
+  "tier": 1,
+  "set": "wide",
+  "p": 3.75,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "flight-wide/p4.5",
+  "file": "T1-flight-desktop-p4.5",
+  "kind": "flight",
+  "tier": 1,
+  "set": "wide",
+  "p": 4.5,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "flight-wide/p5.25",
+  "file": "T1-flight-desktop-p5.25",
+  "kind": "flight",
+  "tier": 1,
+  "set": "wide",
+  "p": 5.25,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "flight-wide/p6",
+  "file": "T1-flight-desktop-p6",
+  "kind": "flight",
+  "tier": 1,
+  "set": "wide",
+  "p": 6,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "flight-wide/p6.75",
+  "file": "T1-flight-desktop-p6.75",
+  "kind": "flight",
+  "tier": 1,
+  "set": "wide",
+  "p": 6.75,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "flight-wide/p8.3",
+  "file": "T1-flight-desktop-p8.3",
+  "kind": "flight",
+  "tier": 1,
+  "set": "wide",
+  "p": 8.3,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "flight-wide/p9.6",
+  "file": "T1-flight-desktop-p9.6",
+  "kind": "flight",
+  "tier": 1,
+  "set": "wide",
+  "p": 9.6,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "flight-tall/p0.75",
+  "file": "T1-flight-phone-p0.75",
+  "kind": "flight",
+  "tier": 1,
+  "set": "tall",
+  "p": 0.75,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "flight-tall/p1.5",
+  "file": "T1-flight-phone-p1.5",
+  "kind": "flight",
+  "tier": 1,
+  "set": "tall",
+  "p": 1.5,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "flight-tall/p2.25",
+  "file": "T1-flight-phone-p2.25",
+  "kind": "flight",
+  "tier": 1,
+  "set": "tall",
+  "p": 2.25,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "flight-tall/p3.75",
+  "file": "T1-flight-phone-p3.75",
+  "kind": "flight",
+  "tier": 1,
+  "set": "tall",
+  "p": 3.75,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "flight-tall/p4.5",
+  "file": "T1-flight-phone-p4.5",
+  "kind": "flight",
+  "tier": 1,
+  "set": "tall",
+  "p": 4.5,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "flight-tall/p5.25",
+  "file": "T1-flight-phone-p5.25",
+  "kind": "flight",
+  "tier": 1,
+  "set": "tall",
+  "p": 5.25,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "flight-tall/p6",
+  "file": "T1-flight-phone-p6",
+  "kind": "flight",
+  "tier": 1,
+  "set": "tall",
+  "p": 6,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "flight-tall/p6.5",
+  "file": "T1-flight-phone-p6.5",
+  "kind": "flight",
+  "tier": 1,
+  "set": "tall",
+  "p": 6.5,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "flight-tall/p7.8",
+  "file": "T1-flight-phone-p7.8",
+  "kind": "flight",
+  "tier": 1,
+  "set": "tall",
+  "p": 7.8,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "flight-tall/p9.6",
+  "file": "T1-flight-phone-p9.6",
+  "kind": "flight",
+  "tier": 1,
+  "set": "tall",
+  "p": 9.6,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "stations/Living-front",
+  "file": "T1-room-Living-1-front",
+  "kind": "station",
+  "tier": 1,
+  "room": "Living room",
+  "at": [
+   0,
+   8.2,
+   0,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Living-right",
+  "file": "T1-room-Living-2-right",
+  "kind": "station",
+  "tier": 1,
+  "room": "Living room",
+  "at": [
+   0,
+   8.2,
+   -1.5707963267948966,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Living-back",
+  "file": "T1-room-Living-3-back",
+  "kind": "station",
+  "tier": 1,
+  "room": "Living room",
+  "at": [
+   0,
+   8.2,
+   -3.141592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Living-left",
+  "file": "T1-room-Living-4-left",
+  "kind": "station",
+  "tier": 1,
+  "room": "Living room",
+  "at": [
+   0,
+   8.2,
+   -4.71238898038469,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Dining-front",
+  "file": "T1-room-Dining-1-front",
+  "kind": "station",
+  "tier": 1,
+  "room": "Dining",
+  "at": [
+   5.55,
+   7.6,
+   -0.92,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Dining-right",
+  "file": "T1-room-Dining-2-right",
+  "kind": "station",
+  "tier": 1,
+  "room": "Dining",
+  "at": [
+   5.55,
+   7.6,
+   -2.4907963267948965,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Dining-back",
+  "file": "T1-room-Dining-3-back",
+  "kind": "station",
+  "tier": 1,
+  "room": "Dining",
+  "at": [
+   5.55,
+   7.6,
+   -4.061592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Dining-left",
+  "file": "T1-room-Dining-4-left",
+  "kind": "station",
+  "tier": 1,
+  "room": "Dining",
+  "at": [
+   5.55,
+   7.6,
+   -5.63238898038469,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Kitchen-front",
+  "file": "T1-room-Kitchen-1-front",
+  "kind": "station",
+  "tier": 1,
+  "room": "Show kitchen",
+  "at": [
+   8.354,
+   -0.743,
+   0.38,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Kitchen-right",
+  "file": "T1-room-Kitchen-2-right",
+  "kind": "station",
+  "tier": 1,
+  "room": "Show kitchen",
+  "at": [
+   8.354,
+   -0.743,
+   -1.1907963267948967,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Kitchen-back",
+  "file": "T1-room-Kitchen-3-back",
+  "kind": "station",
+  "tier": 1,
+  "room": "Show kitchen",
+  "at": [
+   8.354,
+   -0.743,
+   -2.7615926535897932,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Kitchen-left",
+  "file": "T1-room-Kitchen-4-left",
+  "kind": "station",
+  "tier": 1,
+  "room": "Show kitchen",
+  "at": [
+   8.354,
+   -0.743,
+   -4.33238898038469,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Primary-suite-front",
+  "file": "T1-room-Primary-suite-1-front",
+  "kind": "station",
+  "tier": 1,
+  "room": "Primary suite",
+  "at": [
+   -11.024,
+   8.41,
+   -0.963,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Primary-suite-right",
+  "file": "T1-room-Primary-suite-2-right",
+  "kind": "station",
+  "tier": 1,
+  "room": "Primary suite",
+  "at": [
+   -11.024,
+   8.41,
+   -2.5337963267948966,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Primary-suite-back",
+  "file": "T1-room-Primary-suite-3-back",
+  "kind": "station",
+  "tier": 1,
+  "room": "Primary suite",
+  "at": [
+   -11.024,
+   8.41,
+   -4.104592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Primary-suite-left",
+  "file": "T1-room-Primary-suite-4-left",
+  "kind": "station",
+  "tier": 1,
+  "room": "Primary suite",
+  "at": [
+   -11.024,
+   8.41,
+   -5.67538898038469,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Primary-bath-front",
+  "file": "T1-room-Primary-bath-1-front",
+  "kind": "station",
+  "tier": 1,
+  "room": "Primary bath",
+  "at": [
+   -13.114,
+   4.385,
+   0.21,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Primary-bath-right",
+  "file": "T1-room-Primary-bath-2-right",
+  "kind": "station",
+  "tier": 1,
+  "room": "Primary bath",
+  "at": [
+   -13.114,
+   4.385,
+   -1.3607963267948966,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Primary-bath-back",
+  "file": "T1-room-Primary-bath-3-back",
+  "kind": "station",
+  "tier": 1,
+  "room": "Primary bath",
+  "at": [
+   -13.114,
+   4.385,
+   -2.931592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Primary-bath-left",
+  "file": "T1-room-Primary-bath-4-left",
+  "kind": "station",
+  "tier": 1,
+  "room": "Primary bath",
+  "at": [
+   -13.114,
+   4.385,
+   -4.50238898038469,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Dressing-front",
+  "file": "T1-room-Dressing-1-front",
+  "kind": "station",
+  "tier": 1,
+  "room": "Dressing",
+  "at": [
+   -12.592,
+   8.842,
+   1.049,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Dressing-right",
+  "file": "T1-room-Dressing-2-right",
+  "kind": "station",
+  "tier": 1,
+  "room": "Dressing",
+  "at": [
+   -12.592,
+   8.842,
+   -0.5217963267948966,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Dressing-back",
+  "file": "T1-room-Dressing-3-back",
+  "kind": "station",
+  "tier": 1,
+  "room": "Dressing",
+  "at": [
+   -12.592,
+   8.842,
+   -2.092592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Dressing-left",
+  "file": "T1-room-Dressing-4-left",
+  "kind": "station",
+  "tier": 1,
+  "room": "Dressing",
+  "at": [
+   -12.592,
+   8.842,
+   -3.6633889803846897,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Study-front",
+  "file": "T1-room-Study-1-front",
+  "kind": "station",
+  "tier": 1,
+  "room": "Study",
+  "at": [
+   11.113,
+   3.277,
+   -2.671,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Study-right",
+  "file": "T1-room-Study-2-right",
+  "kind": "station",
+  "tier": 1,
+  "room": "Study",
+  "at": [
+   11.113,
+   3.277,
+   -4.241796326794896,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Study-back",
+  "file": "T1-room-Study-3-back",
+  "kind": "station",
+  "tier": 1,
+  "room": "Study",
+  "at": [
+   11.113,
+   3.277,
+   -5.8125926535897925,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Study-left",
+  "file": "T1-room-Study-4-left",
+  "kind": "station",
+  "tier": 1,
+  "room": "Study",
+  "at": [
+   11.113,
+   3.277,
+   -7.383388980384689,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Bedroom-front",
+  "file": "T1-room-Bedroom-1-front",
+  "kind": "station",
+  "tier": 1,
+  "room": "Bedroom 2",
+  "at": [
+   -11.064,
+   -4.217,
+   0.924,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Bedroom-right",
+  "file": "T1-room-Bedroom-2-right",
+  "kind": "station",
+  "tier": 1,
+  "room": "Bedroom 2",
+  "at": [
+   -11.064,
+   -4.217,
+   -0.6467963267948965,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Bedroom-back",
+  "file": "T1-room-Bedroom-3-back",
+  "kind": "station",
+  "tier": 1,
+  "room": "Bedroom 2",
+  "at": [
+   -11.064,
+   -4.217,
+   -2.217592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Bedroom-left",
+  "file": "T1-room-Bedroom-4-left",
+  "kind": "station",
+  "tier": 1,
+  "room": "Bedroom 2",
+  "at": [
+   -11.064,
+   -4.217,
+   -3.7883889803846897,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Sea-terrace-front",
+  "file": "T1-room-Sea-terrace-1-front",
+  "kind": "station",
+  "tier": 1,
+  "room": "Sea terrace",
+  "at": [
+   0,
+   11.45,
+   3.141592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Sea-terrace-right",
+  "file": "T1-room-Sea-terrace-2-right",
+  "kind": "station",
+  "tier": 1,
+  "room": "Sea terrace",
+  "at": [
+   0,
+   11.45,
+   1.5707963267948966,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Sea-terrace-back",
+  "file": "T1-room-Sea-terrace-3-back",
+  "kind": "station",
+  "tier": 1,
+  "room": "Sea terrace",
+  "at": [
+   0,
+   11.45,
+   0,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Sea-terrace-left",
+  "file": "T1-room-Sea-terrace-4-left",
+  "kind": "station",
+  "tier": 1,
+  "room": "Sea terrace",
+  "at": [
+   0,
+   11.45,
+   -1.5707963267948966,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "orbit-wide/a-135",
+  "file": "T2-orbit-desktop--135deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "wide",
+  "p": 3,
+  "orbit": -2.356194490192345,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "orbit-tall/a-135",
+  "file": "T2-orbit-phone--135deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "tall",
+  "p": 3,
+  "orbit": -2.356194490192345,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "orbit-wide/a-90",
+  "file": "T2-orbit-desktop--90deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "wide",
+  "p": 3,
+  "orbit": -1.5707963267948966,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "orbit-tall/a-90",
+  "file": "T2-orbit-phone--90deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "tall",
+  "p": 3,
+  "orbit": -1.5707963267948966,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "orbit-wide/a-45",
+  "file": "T2-orbit-desktop--45deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "wide",
+  "p": 3,
+  "orbit": -0.7853981633974483,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "orbit-tall/a-45",
+  "file": "T2-orbit-phone--45deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "tall",
+  "p": 3,
+  "orbit": -0.7853981633974483,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "orbit-wide/a45",
+  "file": "T2-orbit-desktop-45deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "wide",
+  "p": 3,
+  "orbit": 0.7853981633974483,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "orbit-tall/a45",
+  "file": "T2-orbit-phone-45deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "tall",
+  "p": 3,
+  "orbit": 0.7853981633974483,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "orbit-wide/a90",
+  "file": "T2-orbit-desktop-90deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "wide",
+  "p": 3,
+  "orbit": 1.5707963267948966,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "orbit-tall/a90",
+  "file": "T2-orbit-phone-90deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "tall",
+  "p": 3,
+  "orbit": 1.5707963267948966,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "orbit-wide/a135",
+  "file": "T2-orbit-desktop-135deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "wide",
+  "p": 3,
+  "orbit": 2.356194490192345,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "orbit-tall/a135",
+  "file": "T2-orbit-phone-135deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "tall",
+  "p": 3,
+  "orbit": 2.356194490192345,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "orbit-wide/a180",
+  "file": "T2-orbit-desktop-180deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "wide",
+  "p": 3,
+  "orbit": 3.141592653589793,
+  "rail": 1.78,
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ {
+  "id": "orbit-tall/a180",
+  "file": "T2-orbit-phone-180deg",
+  "kind": "orbit",
+  "tier": 2,
+  "set": "tall",
+  "p": 3,
+  "orbit": 3.141592653589793,
+  "rail": 0.462,
+  "size": [
+   1024,
+   1536
+  ]
+ },
+ {
+  "id": "stations/Gallery-front",
+  "file": "T2-room-Gallery-1-front",
+  "kind": "station",
+  "tier": 2,
+  "room": "Gallery",
+  "at": [
+   0,
+   1,
+   -1.57,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Gallery-right",
+  "file": "T2-room-Gallery-2-right",
+  "kind": "station",
+  "tier": 2,
+  "room": "Gallery",
+  "at": [
+   0,
+   1,
+   -3.140796326794897,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Gallery-back",
+  "file": "T2-room-Gallery-3-back",
+  "kind": "station",
+  "tier": 2,
+  "room": "Gallery",
+  "at": [
+   0,
+   1,
+   -4.711592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Gallery-left",
+  "file": "T2-room-Gallery-4-left",
+  "kind": "station",
+  "tier": 2,
+  "room": "Gallery",
+  "at": [
+   0,
+   1,
+   -6.28238898038469,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Bath-front",
+  "file": "T2-room-Bath-1-front",
+  "kind": "station",
+  "tier": 2,
+  "room": "Bath 2",
+  "at": [
+   -13.171,
+   -1.435,
+   0.435,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Bath-right",
+  "file": "T2-room-Bath-2-right",
+  "kind": "station",
+  "tier": 2,
+  "room": "Bath 2",
+  "at": [
+   -13.171,
+   -1.435,
+   -1.1357963267948965,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Bath-back",
+  "file": "T2-room-Bath-3-back",
+  "kind": "station",
+  "tier": 2,
+  "room": "Bath 2",
+  "at": [
+   -13.171,
+   -1.435,
+   -2.706592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Bath-left",
+  "file": "T2-room-Bath-4-left",
+  "kind": "station",
+  "tier": 2,
+  "room": "Bath 2",
+  "at": [
+   -13.171,
+   -1.435,
+   -4.27738898038469,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Powder-room-front",
+  "file": "T2-room-Powder-room-1-front",
+  "kind": "station",
+  "tier": 2,
+  "room": "Powder room",
+  "at": [
+   11.258,
+   -1.019,
+   0.04,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Powder-room-right",
+  "file": "T2-room-Powder-room-2-right",
+  "kind": "station",
+  "tier": 2,
+  "room": "Powder room",
+  "at": [
+   11.258,
+   -1.019,
+   -1.5307963267948965,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Powder-room-back",
+  "file": "T2-room-Powder-room-3-back",
+  "kind": "station",
+  "tier": 2,
+  "room": "Powder room",
+  "at": [
+   11.258,
+   -1.019,
+   -3.101592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Powder-room-left",
+  "file": "T2-room-Powder-room-4-left",
+  "kind": "station",
+  "tier": 2,
+  "room": "Powder room",
+  "at": [
+   11.258,
+   -1.019,
+   -4.67238898038469,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Service-kitchen-front",
+  "file": "T2-room-Service-kitchen-1-front",
+  "kind": "station",
+  "tier": 2,
+  "room": "Service kitchen",
+  "at": [
+   13.354,
+   -4.743,
+   0.38,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Service-kitchen-right",
+  "file": "T2-room-Service-kitchen-2-right",
+  "kind": "station",
+  "tier": 2,
+  "room": "Service kitchen",
+  "at": [
+   13.354,
+   -4.743,
+   -1.1907963267948967,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Service-kitchen-back",
+  "file": "T2-room-Service-kitchen-3-back",
+  "kind": "station",
+  "tier": 2,
+  "room": "Service kitchen",
+  "at": [
+   13.354,
+   -4.743,
+   -2.7615926535897932,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Service-kitchen-left",
+  "file": "T2-room-Service-kitchen-4-left",
+  "kind": "station",
+  "tier": 2,
+  "room": "Service kitchen",
+  "at": [
+   13.354,
+   -4.743,
+   -4.33238898038469,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Lift-lobby-front",
+  "file": "T2-room-Lift-lobby-1-front",
+  "kind": "station",
+  "tier": 2,
+  "room": "Lift lobby",
+  "at": [
+   -12.44,
+   1,
+   1.57,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Lift-lobby-right",
+  "file": "T2-room-Lift-lobby-2-right",
+  "kind": "station",
+  "tier": 2,
+  "room": "Lift lobby",
+  "at": [
+   -12.44,
+   1,
+   -0.0007963267948964958,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Lift-lobby-back",
+  "file": "T2-room-Lift-lobby-3-back",
+  "kind": "station",
+  "tier": 2,
+  "room": "Lift lobby",
+  "at": [
+   -12.44,
+   1,
+   -1.571592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Lift-lobby-left",
+  "file": "T2-room-Lift-lobby-4-left",
+  "kind": "station",
+  "tier": 2,
+  "room": "Lift lobby",
+  "at": [
+   -12.44,
+   1,
+   -3.1423889803846894,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Suite-balcony-front",
+  "file": "T2-room-Suite-balcony-1-front",
+  "kind": "station",
+  "tier": 2,
+  "room": "Suite balcony",
+  "at": [
+   -10,
+   11,
+   3.141592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Suite-balcony-right",
+  "file": "T2-room-Suite-balcony-2-right",
+  "kind": "station",
+  "tier": 2,
+  "room": "Suite balcony",
+  "at": [
+   -10,
+   11,
+   1.5707963267948966,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Suite-balcony-back",
+  "file": "T2-room-Suite-balcony-3-back",
+  "kind": "station",
+  "tier": 2,
+  "room": "Suite balcony",
+  "at": [
+   -10,
+   11,
+   0,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Suite-balcony-left",
+  "file": "T2-room-Suite-balcony-4-left",
+  "kind": "station",
+  "tier": 2,
+  "room": "Suite balcony",
+  "at": [
+   -10,
+   11,
+   -1.5707963267948966,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/East-balcony-front",
+  "file": "T2-room-East-balcony-1-front",
+  "kind": "station",
+  "tier": 2,
+  "room": "East balcony",
+  "at": [
+   12.5,
+   11,
+   3.141592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/East-balcony-right",
+  "file": "T2-room-East-balcony-2-right",
+  "kind": "station",
+  "tier": 2,
+  "room": "East balcony",
+  "at": [
+   12.5,
+   11,
+   1.5707963267948966,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/East-balcony-back",
+  "file": "T2-room-East-balcony-3-back",
+  "kind": "station",
+  "tier": 2,
+  "room": "East balcony",
+  "at": [
+   12.5,
+   11,
+   0,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/East-balcony-left",
+  "file": "T2-room-East-balcony-4-left",
+  "kind": "station",
+  "tier": 2,
+  "room": "East balcony",
+  "at": [
+   12.5,
+   11,
+   -1.5707963267948966,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Service-entry-front",
+  "file": "T2-room-Service-entry-1-front",
+  "kind": "station",
+  "tier": 2,
+  "room": "Service entry",
+  "at": [
+   12.7,
+   1,
+   -1.57,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Service-entry-right",
+  "file": "T2-room-Service-entry-2-right",
+  "kind": "station",
+  "tier": 2,
+  "room": "Service entry",
+  "at": [
+   12.7,
+   1,
+   -3.140796326794897,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Service-entry-back",
+  "file": "T2-room-Service-entry-3-back",
+  "kind": "station",
+  "tier": 2,
+  "room": "Service entry",
+  "at": [
+   12.7,
+   1,
+   -4.711592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Service-entry-left",
+  "file": "T2-room-Service-entry-4-left",
+  "kind": "station",
+  "tier": 2,
+  "room": "Service entry",
+  "at": [
+   12.7,
+   1,
+   -6.28238898038469,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Utility-front",
+  "file": "T2-room-Utility-1-front",
+  "kind": "station",
+  "tier": 2,
+  "room": "Utility",
+  "at": [
+   13.8,
+   -1.1,
+   0,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Utility-right",
+  "file": "T2-room-Utility-2-right",
+  "kind": "station",
+  "tier": 2,
+  "room": "Utility",
+  "at": [
+   13.8,
+   -1.1,
+   -1.5707963267948966,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Utility-back",
+  "file": "T2-room-Utility-3-back",
+  "kind": "station",
+  "tier": 2,
+  "room": "Utility",
+  "at": [
+   13.8,
+   -1.1,
+   -3.141592653589793,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ },
+ {
+  "id": "stations/Utility-left",
+  "file": "T2-room-Utility-4-left",
+  "kind": "station",
+  "tier": 2,
+  "room": "Utility",
+  "at": [
+   13.8,
+   -1.1,
+   -4.71238898038469,
+   0
+  ],
+  "size": [
+   1024,
+   1024
+  ],
+  "fov": 90
+ }
+]

@@ -5,7 +5,7 @@ const [W,H,out,...ps]=process.argv.slice(2);
 const b = await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader']});
 const page = await b.newPage({ viewport: { width: +W, height: +H } });
 page.on('pageerror', (e) => console.log('ERR', e.message.slice(0, 400)));
-await page.addInitScript(() => { window.__manual = true; window.__benchmark = true; }); if(process.env.NOPLATES) await page.addInitScript(()=>{window.__noplates=true});
+await page.addInitScript(() => { window.__manual = true; window.__benchmark = true; }); if(process.env.NOPLATES) await page.addInitScript(()=>{window.__noplates=true}); if(process.env.RAIL) await page.addInitScript((r)=>{window.__rail=r}, +process.env.RAIL); if(process.env.FOV) await page.addInitScript((r)=>{window.__fov=r}, +process.env.FOV);
 await page.goto('file://'+process.cwd()+'/'+(process.env.HTML||'dist/index.html'));
 await page.waitForFunction(() => window.ready, null, { polling: 200, timeout: 300000 });
 for (const p of ps){

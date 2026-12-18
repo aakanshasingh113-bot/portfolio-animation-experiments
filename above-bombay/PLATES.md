@@ -103,11 +103,23 @@ Raw rows are in `evidence/photo-before.json` and `evidence/photo-after.json`.
 - The extra start-up time is mostly the 21 reference captures and decoding the opening photographs.
 - The split site (`site/`) first loads a 5.6 MB page, then about 1.7 MB of plates for the current orientation; room photos load on demand.
 
+### Day 3 (whole-frame compositing)
+
+| | Day 2 build | Day 3 build (2 runs) |
+|---|---:|---:|
+| Time to ready | 8.3 s | 8.3 s / 7.9 s |
+| Median render and readback | 536 ms | 439 ms / 416 ms |
+| 95th percentile | 898 ms | 995 ms / 899 ms |
+
+The day-2 and day-3 runs were made on this machine, which was more loaded than in the table above. The p95 is the facade-to-balcony checkpoint (p 8.5), where two photographs are blended.
+
 ## Honest limitations
 
-- **Between photographed poses the image is partly reprojected and partly rendered.**
-  - Mid-flight over the city the photographs smear where the model's buildings differ from the painted ones, so some blocks look projection-mapped.
-  - The glass doors double up for a short stretch during the balcony-to-entrance crossfade.
+- **Between photographed poses the whole frame is 3D** (day 3). It is never part photo, part 3D: views without a matching photograph fade entirely to the model. Until the images in `Above-Bombay-References.zip` are generated, these views are 3D:
+  - most of each flight leg;
+  - turning around in a room;
+  - rooms with no photograph.
+- Close to the skyline pose, a faint copy of the tower crown can show in the sky beside the tower on wide screens.
 - **Rooms without a supplied photo are 3D only:** secondary baths, the powder room, service areas, the gallery, and views facing away from the photographed direction (for example looking back from the living room).
 - **The interior photographs show the Milano palette.** Choosing another palette switches the interior and close façade photos off, so the colours you choose are what you see.
 - **On portrait screens the landscape room photos cover the middle of the view.** Above and below them the 3D room continues, with a soft blend.

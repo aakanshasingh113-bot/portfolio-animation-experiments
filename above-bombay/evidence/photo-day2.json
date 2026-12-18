@@ -1,0 +1,96 @@
+{
+  "label": "day2",
+  "file": "refs/tmp/day2.html",
+  "viewport": "800x450",
+  "bytes": 12159892,
+  "readyMs": 8277,
+  "heapMB": 78,
+  "medianFrameMs": 536.3,
+  "p95FrameMs": 898,
+  "rows": [
+    {
+      "p": 0,
+      "ms": 455.6,
+      "calls": 343,
+      "triangles": 588270
+    },
+    {
+      "p": 1,
+      "ms": 526.7,
+      "calls": 336,
+      "triangles": 588016
+    },
+    {
+      "p": 2,
+      "ms": 536.3,
+      "calls": 336,
+      "triangles": 588016
+    },
+    {
+      "p": 3,
+      "ms": 558.7,
+      "calls": 338,
+      "triangles": 588028
+    },
+    {
+      "p": 4,
+      "ms": 528.5,
+      "calls": 336,
+      "triangles": 588016
+    },
+    {
+      "p": 5,
+      "ms": 472.1,
+      "calls": 336,
+      "triangles": 588016
+    },
+    {
+      "p": 6,
+      "ms": 389.7,
+      "calls": 336,
+      "triangles": 588016
+    },
+    {
+      "p": 7,
+      "ms": 607.3,
+      "calls": 336,
+      "triangles": 588016
+    },
+    {
+      "p": 7.8,
+      "ms": 804.8,
+      "calls": 333,
+      "triangles": 587980
+    },
+    {
+      "p": 8.5,
+      "ms": 596.1,
+      "calls": 269,
+      "triangles": 587010
+    },
+    {
+      "p": 9,
+      "ms": 365.2,
+      "calls": 237,
+      "triangles": 572344
+    },
+    {
+      "p": 9.25,
+      "ms": 403,
+      "calls": 202,
+      "triangles": 341640
+    },
+    {
+      "p": 9.6,
+      "ms": 797,
+      "calls": 189,
+      "triangles": 341342
+    },
+    {
+      "p": 10,
+      "ms": 898,
+      "calls": 161,
+      "triangles": 337562
+    }
+  ]
+}

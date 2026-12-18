@@ -5,7 +5,13 @@ import { plates } from './plates.js';
 const SWATCH = typeof BOMBAY_SWATCHES === 'undefined' ? {} : BOMBAY_SWATCHES;
 let photo,
   captureRT = null,
-  shots = [];
+  shots = [],
+  cover = 0,
+  // After the visitor changes an object (drawer, curtain, door), the view stays
+  // on the live scene, which shows it, until they move on.
+  hold = 0,
+  heldAt = null;
+const touch = () => (heldAt = [x, z]);
 let finish;
 import { loadMaps, maps } from './assets.js';
 import { walking } from './movement.js';
@@ -225,12 +231,16 @@ function init() {
   water = sea(T, outside);
   flat = home(g, roof);
   flat.apply(style);
+  for (const o of g.userData.actions) {
+    const run = o.run;
+    o.run = () => (touch(), run());
+  }
   const actions = [
     ...g.userData.actions,
     ...flat.doors.map((o) => ({
       mesh: o.panel,
       label: 'Room door',
-      run: () => door(o),
+      run: () => (touch(), door(o)),
     })),
     ...flat.sliders.map((o) => ({
       mesh: o.group,
@@ -457,6 +467,9 @@ function walk(dt) {
   if (clear(x, b)) z = b;
 }
 function render(dt) {
+  // Keep the active photographs' light in step with the scene (on change only).
+  if (photo && !captureRT && shots.length && cover > 0)
+    photo.relightPlates(shots, lightKey(), relightAmount(), capturePlate);
   let inside = p === 10;
   roof.visible = outside.visible = !doll;
   if (doll) {
@@ -492,8 +505,10 @@ function render(dt) {
       !renderer.shadowMap.needsUpdate
     );
   cam.near = 0.045 + 0.405 * (1 - curve((p - 3) / 3));
+  // Reference renders for image generation (tools/refs.mjs) fix the lens.
+  if (window.__fov) cam.fov = window.__fov;
   cam.updateMatrixWorld();
-  shots =
+  const res =
     photo && !captureRT && !window.__noplates
       ? photo.update(cam, dt, {
           tall: cam.aspect < 0.9,
@@ -504,16 +519,18 @@ function render(dt) {
           instant: quiet || window.__benchmark || dt === 0,
           warm: true,
         })
-      : [];
+      : null;
+  shots = res ? res.plates : [];
+  cover = res ? res.cover * (1 - hold) : 0;
   // Near a plate, frame the lens so the photograph fills the screen (cover fit).
-  const lead = shots[shots.length - 1];
+  const lead = shots[0];
   if (lead && cam.aspect > lead.aspect) {
     // Fill the screen with the photograph, but never crop away more than a
     // fifth of its height (tablets showing the portrait set): beyond that the
-    // live scene continues at the sides and the photograph dissolves into it.
+    // photograph continues as a soft mirrored margin.
     const fill = Math.min(cam.aspect, lead.aspect / 0.8);
     const t = Math.tan((cam.fov * pi) / 360) * (lead.aspect / fill);
-    cam.fov += ((Math.atan(t) * 360) / pi - cam.fov) * lead.weight;
+    cam.fov += ((Math.atan(t) * 360) / pi - cam.fov) * cover;
   }
   cam.updateProjectionMatrix();
   // Some photographs frame the scene slightly differently from the model (the
@@ -521,7 +538,7 @@ function render(dt) {
   // the plate the live lens takes it on too, so the photograph fills the screen.
   const fitter = captureRT ? capturing : lead;
   if (fitter && fitter.fit) {
-    const w = captureRT ? 1 : lead.weight,
+    const w = captureRT ? 1 : cover,
       [sx, tx, sy, ty] = fitter.fit,
       e = cam.projectionMatrix.elements,
       kx = 1 + (sx - 1) * w,
@@ -577,14 +594,15 @@ function render(dt) {
   }
   finish(scene, cam, curve((p - 4) / 3), quality, shots, {
     time: quiet ? 0 : elapsed,
-    // Plates are photographed at 16:30, dry, lamps on. Away from that state they
-    // take on the light of the live scene.
-    relight: clamp(
-      Math.abs(solarTime - 16.5) * 0.9 + weatherMix * 1.2 + (1 - lampMix) * 0.8,
-    ),
-    wet: weatherMix,
+    cover,
   });
 }
+// Plates are photographed at 16:30, dry, lamps on. Away from that state they
+// take on the light of the live scene.
+const relightAmount = () =>
+  clamp(Math.abs(solarTime - 16.5) * 0.9 + weatherMix * 1.2 + (1 - lampMix) * 0.8);
+const lightKey = () =>
+  [Math.round(solarTime * 8), Math.round(weatherMix * 10), Math.round(lampMix * 10), style].join();
 // Render the reference view of one photographic plate into its target.
 let capturing = null;
 // The approach photographs were taken from the phone rail (portrait) and the
@@ -592,6 +610,7 @@ let capturing = null;
 // of the photograph set they show, so they stand where those cameras stood;
 // the lens fit then frames the photograph for the screen.
 function railAspect() {
+  if (window.__rail) return window.__rail;
   if (captureRT || window.__noplates || !photo) return cam.aspect;
   return cam.aspect < 0.9 ? Math.min(cam.aspect, 0.55) : Math.max(cam.aspect, 1.2);
 }
@@ -701,6 +720,10 @@ function frame(t) {
     }
   }
   updateUI();
+  // Release the live-scene hold once the visitor has moved on.
+  if (heldAt && Math.hypot(x - heldAt[0], z - heldAt[1]) > 1) heldAt = null;
+  if (p !== 10) heldAt = null;
+  hold += ((heldAt ? 1 : 0) - hold) * (quiet ? 1 : damp(5, dt));
   render(dt);
   if (first) {
     $('#loading').hidden = true;
@@ -1044,8 +1067,13 @@ window.review = {
     render(0.09);
   },
   jump: (n) => jump(n, false, true),
+  doors(v) {
+    sliding = !!v;
+    doorAmount = v ? 1 : 0;
+  },
   loads: () => photo.pending(),
   plates: () => shots.map((o) => [o.id, +o.weight.toFixed(3), +o.dist.toFixed(3)]),
+  cover: () => +cover.toFixed(3),
   place(a, b, c, d = -0.05) {
     jump('Living room', false, true);
     [x, z, yaw, pitch] = [a, b, c, d];
@@ -1476,6 +1504,7 @@ async function action(a) {
   }
   if (a === 'curtain' || a === 'slide') {
     paused = false;
+    touch();
     if (a === 'curtain') drapes = !drapes;
     else if (Math.abs(z - 10) > 0.4) sliding = !sliding;
     else toast('Step away from the doors');
